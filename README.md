@@ -1,6 +1,51 @@
-# Godox C100 Custom Firmwares
+# Godox C100 Custom Firmware
 
 This repository contains custom firmware variants based on the original Godox C100 firmware.
+
+## Firmware Tool
+
+`godox_c100_firmware_tool.py` is a conservative command-line tool for inspecting, verifying, unpacking, modifying, and rebuilding Godox C100 firmware images. It requires Python 3.10 or newer and has no mandatory third-party dependencies.
+
+First, extract the original firmware image from the archive:
+
+```bash
+unzip original_firmwares/Godox_Firmware_C100_V1.0.0.zip gp_cardvr_upgrade.bin -d original_firmwares/extracted
+```
+
+Show the firmware resource map:
+
+```bash
+python3 godox_c100_firmware_tool.py info original_firmwares/extracted/gp_cardvr_upgrade.bin
+```
+
+Validate a firmware image:
+
+```bash
+python3 godox_c100_firmware_tool.py verify original_firmwares/extracted/gp_cardvr_upgrade.bin
+```
+
+Add `--verbose` to display every resource while validating:
+
+```bash
+python3 godox_c100_firmware_tool.py verify --verbose original_firmwares/extracted/gp_cardvr_upgrade.bin
+```
+
+Extract all editable resources into a new directory:
+
+```bash
+python3 godox_c100_firmware_tool.py unpack original_firmwares/extracted/gp_cardvr_upgrade.bin unpacked_firmware
+```
+
+Edit the files inside `unpacked_firmware/resources`, then rebuild the firmware:
+
+```bash
+python3 godox_c100_firmware_tool.py pack unpacked_firmware custom_firmware.bin
+python3 godox_c100_firmware_tool.py verify custom_firmware.bin
+```
+
+Replacement resources must fit inside their original fixed-size slots. The tool preserves the base firmware layout and refuses to overwrite existing output unless `--force` is specified.
+
+Rename the final image to `gp_cardvr_upgrade.bin` before installing it on the device.
 
 ## Installation
 
