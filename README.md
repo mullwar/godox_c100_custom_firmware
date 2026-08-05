@@ -2,6 +2,11 @@
 
 This repository contains custom firmware variants based on the original Godox C100 firmware.
 
+## Ready-to-Use Firmware
+
+- [Low-volume firmware (10%)](<firmwares/gp_cardvr_upgrade (0.1 sound volume).bin>) — reduces all device sounds to 10% of their original volume.
+- [Silent firmware](<firmwares/gp_cardvr_upgrade (no sound).bin>) — disables all device sounds completely.
+
 ## Firmware Tool
 
 `godox_c100_firmware_tool.py` is a conservative command-line tool for inspecting, verifying, unpacking, modifying, and rebuilding Godox C100 firmware images. It requires Python 3.10 or newer and has no mandatory third-party dependencies.
