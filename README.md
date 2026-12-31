@@ -1,3 +1,14 @@
+⚠️ Archived
+
+This repository is no longer maintained.
+
+For an actively maintained alternative, I recommend checking out:
+
+https://github.com/kelleyvanevert/godox_c100
+https://github.com/holofermes/godox-c100-mods
+
+Thanks!
+
 # Godox C100 Custom Firmware
 
 This repository contains custom firmware variants based on the original Godox C100 firmware.
